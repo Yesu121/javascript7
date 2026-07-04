@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Learning Dashboard & Payroll System</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --panel-dark: #1e293b;
+            --accent-green: #10b981;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        header h1 {
+            color: var(--accent-green);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background-color: var(--panel-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            height: fit-content;
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .task-card {
+            background: #273549;
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .task-card h3 {
+            font-size: 0.95rem;
+            color: #38bdf8;
+            margin-bottom: 8px;
+        }
+
+        button {
+            background-color: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin: 2px;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        /* Console styling */
+        .console-panel {
+            position: sticky;
+            top: 20px;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 40px);
+        }
+
+        .console-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .clear-btn {
+            background-color: #ef4444;
+        }
+
+        .console-screen {
+            background-color: #020617;
+            border: 1px solid #475569;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 15px;
+            border-radius: 6px;
+            flex-grow: 1;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            color: #4ade80;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .project-section {
+            grid-column: 1 / -1;
+            background: #111827;
+            border: 2px solid var(--accent-green);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>JS Interactive Task Runner & Payroll Dashboard</h1>
+    <p>Dynamic input handling across standard core, ES6+, and API practice assignments.</p>
+</header>
+
+<div class="container">
+    
+    <div class="panel task-grid">
+        
+        <div class="task-card">
+            <h3>🟢 Task 1 - Student Mgmt</h3>
+            <div class="btn-group">
+                <button onclick="t1_printAll()">All</button>
+                <button onclick="t1_printNames()">Names</button>
+                <button onclick="t1_findId()">Find 102</button>
+                <button onclick="t1_passed()">Passed</button>
+                <button onclick="t1_count()">Count</button>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <h3>🟢 Task 2 - Employee Salary</h3>
+            <div class="btn-group">
+                <button onclick="t2_highest()">Max</button>
+                <button onclick="t2_lowest()">Min</button>
+                <button onclick="t2_bonus()">+5k Bonus</button>
+                <button onclick="t2_total()">Total</button>
+                <button onclick="t2_above40()">>40k</button>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <h3>🟢 Task 3 - Shopping Cart</h3>
+            <div class="btn-group">
+                <button onclick="t3_names()">Names</button>
+                <button onclick="t3_total()">Bill</button>
+                <button onclick="t3_search()">Find</button>
+                <button onclick="t3_discount()">-10%</button>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <h3>🟢 Task 4 - Bank Account</h3>
+            <div class="btn-group">
+                <button onclick="t4_deposit()">Deposit</button>
+                <button onclick="t4_withdraw()">Withdraw</button>
+                <button onclick="t4_balance()">Balance</button>
+                <button onclick="t4_checkAlert()">Alert Check</button>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <h3>🟢 Task 5 - Company Login</h3>
+            <button onclick="t5_login()">Run Flow</button>
+        </div>
+
+        <div class="task-card">
+            <h3>🟢 Task 6 - Traffic Signal</h3>
+            <button onclick="t6_signal()">Input Light</button>
+        </div>
+
+        <div class="task-card">
+            <h3>🟢 Task 7 - ATM Machine</h3>
+            <button onclick="t7_atm()">Open Menu</button>
+        </div>
+
+        <div class="task-card">
+            <h3>🟢 Task 8 - Cricket Score</h3>
+            <div class="btn-group">
+                <button onclick="t8_stats('max')">Max</button>
+                <button onclick="t8_stats('min')">Min</button>
+                <button onclick="t8_stats('total')">Total</button>
+                <button onclick="t8_stats('avg')">Avg</button>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <h3>🟢 Task 9 - Ticket Booking</h3>
+            <button onclick="t9_booking()">Book Ticket</button>
+        </div>
+
+        <div class="task-card">
+            <h3>🟢 Task 10 - Token Appointment</h3>
+            <button onclick="t10_hospital()">Input Token</button>
+        </div>
+
+        <div class="task-card">
+            <h3>🟢 Task 11 - Array Methods</h3>
+            <button onclick="t11_arrayMethods()">Run Array Suite</button>
+        </div>
+
+        <div class="task-card">
+            <h3>🟢 Task 12 - Higher Order</h3>
+            <div class="btn-group">
+                <button onclick="t12_map()">Map</button>
+                <button onclick="t12_filter()">Filter</button>
+                <button onclick="t12_find()">Find</button>
+                <button onclick="t12_reduce()">Reduce</button>
+                <button onclick="t12_someEvery()">Some/Every</button>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <h3>🟢 Task 13 - String Work</h3>
+            <button onclick="t13_strings()">Transform Operations</button>
+        </div>
+
+        <div class="task-card">
+            <h3>🟢 Task 14 - Clock Stream</h3>
+            <button onclick="t14_clock()">Start 10s Timer</button>
+        </div>
+
+        <div class="task-card">
+            <h3>🟢 Task 15 - Fake Store API</h3>
+            <button onclick="t15_api()">Fetch & Parse</button>
+        </div>
+    </div>
+
+    <div class="panel console-panel">
+        <div class="console-header">
+            <h2>Console Screen Output</h2>
+            <button class="clear-btn" onclick="clearConsole()">Clear Screen</button>
+        </div>
+        <div class="console-screen" id="console">System active. Click any process action to view real-time runtime logging...</div>
+    </div>
+
+    <div class="panel project-section">
+        <h2>⭐ Final Mini Project - Employee Payroll Control Center</h2>
+        <p style="margin-bottom: 15px; color: var(--text-muted);">Uses multi-layered high order paradigms, real system arrays, dates, and callbacks.</p>
+        <div class="btn-group">
+            <button onclick="mp_view()">1. View All Employees</button>
+            <button onclick="mp_search()">2. Search by ID</button>
+            <button onclick="mp_addBonus()">3. Add Bonus</button>
+            <button onclick="mp_highLow()">4. Highest/Lowest</button>
+            <button onclick="mp_totalSalary()">5. Total Salary Pool</button>
+            <button onclick="mp_filterAbove()">6. Filter > ₹40,000</button>
+            <button onclick="mp_report()">7. Print Complete Report</button>
+            <button onclick="mp_dateTime()">8. Show Date & Time</button>
+            <button onclick="mp_fetchAPI()">9. Fetch Ext. API Data</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- Console Log Helper ---
+    function print(data) {
+        const screen = document.getElementById('console');
+        if (typeof data === 'object') {
+            screen.textContent += JSON.stringify(data, null, 2) + "\n\n";
+        } else {
+            screen.textContent += data + "\n";
+        }
+        screen.scrollTop = screen.scrollHeight;
+    }
+    
+    function clearConsole() {
+        document.getElementById('console').textContent = "";
+    }
+
+    // ==========================================
+    // TASK DATASETS
+    // ==========================================
+    let students = [
+        { name: "Naveen", id: 101, mark: 85 },
+        { name: "John", id: 102, mark: 45 },
+        { name: "Arun", id: 103, mark: 25 }
+    ];
+
+    let employees = [
+        { name: "Naveen", salary: 30000 },
+        { name: "John", salary: 45000 },
+        { name: "Arun", salary: 60000 }
+    ];
+
+    let products = [
+        { name: "Laptop", price: 50000 },
+        { name: "Mouse", price: 500 },
+        { name: "Keyboard", price: 1500 }
+    ];
+
+    let account = { name: "Naveen", balance: 50000 };
+    let scores = [10, 25, 40, 60, 80, 100];
+
+    let t12_employees = [
+        { name: "A", salary: 20000 },
+        { name: "B", salary: 35000 },
+        { name: "C", salary: 50000 },
+        { name: "D", salary: 70000 }
+    ];
+
+    // ==========================================
+    // TASK LOGICS
+    // ==========================================
+
+    // Task 1
+    function t1_printAll() { print("--- Task 1: All Students ---"); print(students); }
+    function t1_printNames() { print("--- Task 1: Student Names ---"); students.forEach(s => print(s.name)); }
+    function t1_findId() { 
+        print("--- Task 1: Find ID 102 ---");
+        let res = students.find(s => s.id === 102);
+        print(res ? res : "Not Found");
+    }
+    function t1_passed() {
+        print("--- Task 1: Passed Students (>=35) ---");
+        print(students.filter(s => s.mark >= 35));
+    }
+    function t1_count() { print(`--- Task 1: Total Students: ${students.length} ---`); }
+
+    // Task 2
+    function t2_highest() {
+        let max = Math.max(...employees.map(e => e.salary));
+        print(`Highest Salary: ₹${max}`);
+    }
+    function t2_lowest() {
+        let min = Math.min(...employees.map(e => e.salary));
+        print(`Lowest Salary: ₹${min}`);
+    }
+    function t2_bonus() {
+        employees.forEach(e => e.salary += 5000);
+        print("Added ₹5000 bonus to all:");
+        print(employees);
+    }
+    function t2_total() {
+        let tot = employees.reduce((sum, e) => sum + e.salary, 0);
+        print(`Total Salary Payout: ₹${tot}`);
+    }
+    function t2_above40() {
+        print("Employees Earning Above ₹40,000:");
+        print(employees.filter(e => e.salary > 40000));
+    }
+
+    // Task 3
+    function t3_names() { print(products.map(p => p.name)); }
+    function t3_total() {
+        let bill = products.reduce((sum, p) => sum + p.price, 0);
+        print(`Total Bill Amount: ₹${bill}`);
+    }
+    function t3_search() {
+        let target = prompt("Enter product name to lookup:", "Mouse");
+        let found = products.find(p => p.name.toLowerCase() === target.toLowerCase());
+        print(found ? found : "Product out of stock.");
+    }
+    function t3_discount() {
+        let discProducts = products.map(p => ({ ...p, price: p.price * 0.9 }));
+        print("Prices post 10% Discount applied:");
+        print(discProducts);
+    }
+
+    // Task 4
+    function t4_deposit() {
+        let amt = parseFloat(prompt("Enter amount to deposit:", "10000"));
+        if(!isNaN(amt)) { account.balance += amt; print(`Deposited ₹${amt}. Current Balance: ₹${account.balance}`); }
+    }
+    function t4_withdraw() {
+        let amt = parseFloat(prompt("Enter amount to withdraw:", "5000"));
+        if(!isNaN(amt)) {
+            if(amt <= account.balance) {
+                account.balance -= amt;
+                print(`Withdrew ₹${amt}. Current Balance: ₹${account.balance}`);
+            } else { print("Insufficient Funds."); }
+        }
+    }
+    function t4_balance() { print(`Account Holder: ${account.name} | Balance: ₹${account.balance}`); }
+    function t4_checkAlert() {
+        print(account.balance < 20000 ? "Alert: Balance is below ₹20,000!" : "Balance safely above baseline threshold.");
+    }
+
+    // Task 5
+    function t5_login() {
+        let user = prompt("Enter Username:");
+        let pass = prompt("Enter Password:");
+        if (user === "admin" && pass === "1234") {
+            print("🔑 Welcome! Authorized access granted.");
+        } else {
+            print("❌ Invalid Username or Password.");
+        }
+    }
+
+    // Task 6
+    function t6_signal() {
+        let color = prompt("Enter color (Red/Yellow/Green):");
+        switch(color?.toLowerCase().trim()) {
+            case 'red': print("🛑 Stop"); break;
+            case 'yellow': print("⚠️ Ready"); break;
+            case 'green': print("🟢 Go"); break;
+            default: print("Invalid Signal Input Context");
+        }
+    }
+
+    // Task 7
+    function t7_atm() {
+        let choice = prompt("ATM Operation Menu:\n1. Balance\n2. Deposit\n3. Withdraw\n4. Exit");
+        switch(choice) {
+            case '1': print(`Current ATM Account Balance: ₹${account.balance}`); break;
+            case '2': t4_deposit(); break;
+            case '3': t4_withdraw(); break;
+            case '4': print("Transaction termination successful. Thank you."); break;
+            default: print("Invalid Selection Option");
+        }
+    }
+
+    // Task 8
+    function t8_stats(type) {
+        if(type==='max') print(`Highest Score: ${Math.max(...scores)}`);
+        if(type==='min') print(`Lowest Score: ${Math.min(...scores)}`);
+        if(type==='total') {
+            let total = scores.reduce((s,x)=>s+x,0);
+            print(`Total Score Run: ${total}`);
+        }
+        if(type==='avg') {
+            let avg = scores.reduce((s,x)=>s+x,0) / scores.length;
+            print(`Average Match Run Rate: ${avg.toFixed(2)}`);
+        }
+    }
+
+    // Task 9
+    function t9_booking() {
+        let ageStr = prompt("Enter Age profile for validation verification:");
+        let age = parseInt(ageStr);
+        if(!isNaN(age)) {
+            if(age >= 18) {
+                let conf = confirm("Proceed with active seat checkout confirmation?");
+                print(conf ? "🎟️ Ticket Processing allowed and successfully generated!" : "Checkout aborted by client.");
+            } else {
+                print("⛔ Access Denied: Under 18 restriction policies apply.");
+            }
+        }
+    }
+
+    // Task 10
+    function t10_hospital() {
+        let token = prompt("Enter assignment slot Token Reference (1-3):");
+        switch(token) {
+            case '1': print("Routed Destination: Directed to Doctor A [Room 101]"); break;
+            case '2': print("Routed Destination: Directed to Doctor B [Room 102]"); break;
+            case '3': print("Routed Destination: Directed to Doctor C [Room 103]"); break;
+            default: print("No specialized duty allocation assigned for this numerical reference.");
+        }
+    }
+
+    // Task 11
+    function t11_arrayMethods() {
+        let f = ["Apple", "Orange", "Banana"];
+        print(`Initial Array: ${JSON.stringify(f)}`);
+        
+        f.push("Grape"); print(`After push("Grape"): ${JSON.stringify(f)}`);
+        f.pop(); print(`After pop(): ${JSON.stringify(f)}`);
+        f.shift(); print(`After shift(): ${JSON.stringify(f)}`);
+        f.unshift("Kiwi"); print(`After unshift("Kiwi"): ${JSON.stringify(f)}`);
+        f.splice(1, 1, "Mango"); print(`After splice(1, 1, "Mango"): ${JSON.stringify(f)}`);
+        let sub = f.slice(1, 3); print(`Resulting slice(1, 3): ${JSON.stringify(sub)}`);
+    }
+
+    // Task 12
+    function t12_map() {
+        let raised = t12_employees.map(e => ({...e, salary: e.salary + 5000}));
+        print("Mapped Modification (All Salaries +5000):"); print(raised);
+    }
+    function t12_filter() {
+        print("Filtered List (>30000 threshold Match):");
+        print(t12_employees.filter(e => e.salary > 30000));
+    }
+    function t12_find() {
+        print("Locating exact match value parameter entry for 50000:");
+        print(t12_employees.find(e => e.salary === 50000) || "Match non-existent");
+    }
+    function t12_reduce() {
+        let combined = t12_employees.reduce((acc, current) => acc + current.salary, 0);
+        print(`Total Aggregation Summary Valuation Pool: ₹${combined}`);
+    }
+    function t12_someEvery() {
+        let checkingSome = t12_employees.some(e => e.salary > 60000);
+        let checkingEvery = t12_employees.every(e => e.salary > 15000);
+        print(`Is anyone earning > ₹60k? ${checkingSome ? "Yes" : "No"}`);
+        print(`Is everyone earning > ₹15k? ${checkingEvery ? "Yes" : "No"}`);
+    }
+
+    // Task 13
+    function t13_strings() {
+        let company = " Stackly IT ";
+        print(`Original String: "${company}"`);
+        print(`Uppercase: "${company.toUpperCase()}"`);
+        print(`Lowercase: "${company.toLowerCase()}"`);
+        print(`Trimmed Content: "${company.trim()}"`);
+        print(`Replaced Content: "${company.replace("IT", "Software")}"`);
+        print(`Includes check ("Stackly"): ${company.includes("Stackly")}`);
+        print(`Split Array context output:`, company.trim().split(" "));
+    }
+
+    // Task 14
+    function t14_clock() {
+        print("Starting Digital Live Feed Clock tracking mechanism for 10 seconds...");
+        let count = 0;
+        let clockId = setInterval(() => {
+            let now = new Date();
+            print(`⏱️ Running Clock Time: ${now.toLocaleTimeString()}`);
+            count++;
+            if(count >= 10) {
+                clearInterval(clockId);
+                print("⏹️ Interval sequence loop killed safely after 10 ticks.");
+            }
+        }, 1000);
+    }
+
+    // Task 15
+    function t15_api() {
+        print("Initializing Async Engine Call to remote Fake Store server endpoint...");
+        fetch('https://fakestoreapi.com/products?limit=5')
+            .then(res => res.json())
+            .then(data => {
+                print(`--- Titles Pulled ---`);
+                data.forEach(p => print(`• ${p.title}`));
+                print(`\n--- Product Unit Cost List ---`);
+                data.forEach(p => print(`$${p.price}`));
+                print(`\n--- Dynamic Cost filter evaluation matching > $100 ---`);
+                print(data.filter(p => p.price > 100));
+                print(`\nTotal parsed array length counter: ${data.length} records.`);
+            })
+            .catch(err => print(`Failed request network loop interface context details: ${err}`));
+    }
+
+    // ==========================================
+    // ⭐ FINAL MINI PROJECT - PAYROLL SYSTEM
+    // ==========================================
+    let payrollDB = [
+        { id: 201, name: "Naveen", salary: 32000, dept: "Tech Development" },
+        { id: 202, name: "John", salary: 47000, dept: "Design Operations" },
+        { id: 203, name: "Arun", salary: 65000, dept: "Enterprise Delivery" },
+        { id: 204, name: "Sara", salary: 28000, dept: "QA Architecture" }
+    ];
+
+    function mp_view() {
+        print("--- Payroll Master Database Deployment Directory ---");
+        print(payrollDB);
+    }
+
+    function mp_search() {
+        let queryId = parseInt(prompt("Enter specific targets ID reference parameters (e.g. 201-204):"));
+        let record = payrollDB.find(emp => emp.id === queryId);
+        if (record) {
+            print(`🎯 Employee Record Identified successfully via ID indexing parsing structure match:`);
+            print(record);
+        } else {
+            print(`⚠ Match Validation Error: ID reference data context item mapping failed.`);
+        }
+    }
+
+    function mp_addBonus() {
+        let bAmount = parseFloat(prompt("Enter uniform distribution bonus value configuration parameters amount:", "5000"));
+        if (!isNaN(bAmount)) {
+            payrollDB = payrollDB.map(emp => ({ ...emp, salary: emp.salary + bAmount }));
+            print(`✔ Bonus value modification updates deployed. Records synchronized state:`);
+            print(payrollDB);
+        }
+    }
+
+    function mp_highLow() {
+        let salaries = payrollDB.map(e => e.salary);
+        let maxSal = Math.max(...salaries);
+        let minSal = Math.min(...salaries);
+        let premiumTier = payrollDB.find(e => e.salary === maxSal);
+        let baselineTier = payrollDB.find(e => e.salary === minSal);
+        
+        print(`🚀 Top Earnings Bracket Anchor: ${premiumTier.name} (₹${premiumTier.salary})`);
+        print(`📉 Baseline Comp Profile Anchor: ${baselineTier.name} (₹${baselineTier.salary})`);
+    }
+
+    function mp_totalSalary() {
+        let totalCompExpenses = payrollDB.reduce((accumulator, item) => accumulator + item.salary, 0);
+        print(`📊 Aggregated Enterprise Compensation Monthly Target Burn Rate: ₹${totalCompExpenses}`);
+    }
+
+    function mp_filterAbove() {
+        print("--- Filtered Subset: Executive compensation profiles exceeding threshold metrics ( > ₹40,000 ) ---");
+        let matches = payrollDB.filter(emp => emp.salary > 40000);
+        print(matches);
+    }
+
+    function mp_report() {
+        print("=================================================");
+        print(`💼 SYSTEM RUNTIME CORPORATE REPORT SUMMARY - ${new Date().toLocaleDateString()}`);
+        print("=================================================");
+        payrollDB.forEach(e => {
+            print(`Employee ID: ${e.id} | Name: ${e.name.padEnd(8)} | Dept: ${e.dept.padEnd(18)} | Compensation: ₹${e.salary}`);
+        });
+        print("-------------------------------------------------");
+        print(`Active Headcount Footprint Counter: ${payrollDB.length} personnel entities listed.`);
+    }
+
+    function mp_dateTime() {
+        let currentStamp = new Date();
+        print(`🕒 Synchronization Timestamp Checked: ${currentStamp.toDateString()} @ ${currentStamp.toTimeString()}`);
+    }
+
+    function mp_fetchAPI() {
+        print("Dispatching external asynchronous task engine stack context mapping stream...");
+        fetch('https://jsonplaceholder.typicode.com/users?_limit=3')
+            .then(res => res.json())
+            .then(data => {
+                print("☁ Fetched Remote Profiles from API Infrastructure Directory Data Source:");
+                let externalImport = data.map(u => ({ id: u.id + 1000, name: u.name, salary: Math.floor(Math.random() * 50000) + 25000, dept: "External Consulting Partner" }));
+                print(externalImport);
+            })
+            .catch(err => print(`API Interface parsing mapping context validation interruption error payload parameters: ${err}`));
+    }
+</script>
+</body>
+</html>
